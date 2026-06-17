@@ -1,0 +1,224 @@
+:root {
+    --bg-black: #050507;
+    --card-bg-lux: rgba(14, 14, 20, 0.9);
+    --gold: #dfb76c;
+    --gold-light: #f6e4bf;
+    --royal-red: #801313;
+    --red-glow: rgba(186, 25, 25, 0.7);
+    --text-gold: #e2be7a;
+    --text-white: #f5f5f7;
+    --text-gray: #a1a1aa;
+    --border-gold: rgba(223, 183, 108, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+body { background-color: var(--bg-black); color: var(--text-white); overflow-x: hidden; min-height: 100vh; position: relative; background-image: radial-gradient(circle at center, #1b0606 0%, #030304 100%); }
+
+/* الإطار الملكي المذهب المحيط بكامل أطراف الموقع */
+.royal-gold-frame {
+    position: fixed; top: 12px; left: 12px; right: 12px; bottom: 12px;
+    border: 1px solid rgba(223, 183, 108, 0.18); pointer-events: none; z-index: 9999;
+}
+
+/* حركة الخفوت واللمعان الهادئة والمشعة بالنار والأحمر للرموز الكبرى */
+@keyframes royalPulseGlow {
+    0% { box-shadow: 0 0 15px rgba(0,0,0,0.8), 0 0 20px rgba(186, 25, 25, 0.35); border-color: var(--gold); }
+    50% { box-shadow: 0 0 35px rgba(0,0,0,0.9), 0 0 45px rgba(186, 25, 25, 0.85); border-color: var(--gold-light); }
+    100% { box-shadow: 0 0 15px rgba(0,0,0,0.8), 0 0 20px rgba(186, 25, 25, 0.35); border-color: var(--gold); }
+}
+
+/* الإشعارات الملكية المتوهجة بالنار والذهب */
+.custom-alert {
+    position: fixed; top: -120px; left: 50%; transform: translateX(-50%);
+    background: #0d0d13; border: 1px solid var(--gold); padding: 16px 30px;
+    border-radius: 4px; z-index: 100000; backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px var(--red-glow), inset 0 0 15px rgba(223,183,108,0.15);
+    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; min-width: 330px;
+}
+.custom-alert.alert-show { top: 35px; }
+.alert-border { width: 60px; height: 2px; background: linear-gradient(90deg, var(--royal-red), var(--gold)); margin: 0 auto 8px; }
+#alert-message { font-weight: bold; font-size: 1.1rem; text-shadow: 0 2px 4px #000; color: var(--text-white); }
+
+/* شاشة التحميل الفخمة */
+#preloader { position: fixed; top:0; left:0; width:100%; height:100%; background: #040406; display: flex; justify-content: center; align-items: center; z-index: 99999; }
+.glow-text-royal { font-family: 'Cinzel Decorative', sans-serif; font-size: 5rem; color: var(--gold); text-shadow: 0 0 30px var(--red-glow); animation: logoPulseEffect 2.5s infinite ease-in-out; }
+.gold-loading-line { width: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px auto 0; animation: fillBar 2.2s forwards ease-in-out; }
+@keyframes fillBar { to { width: 140px; } }
+@keyframes logoPulseEffect { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 45px var(--red-glow); } }
+
+/* كروت بوابات الدخول */
+.screen { width: 100%; min-height: 100vh; }
+#gate-screen { display: flex; justify-content: center; align-items: center; padding: 20px; }
+.gate-card { background: var(--card-bg-lux); padding: 45px 35px; border-radius: 4px; border: 1px solid var(--border-gold); backdrop-filter: blur(20px); width: 100%; max-width: 440px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.8); }
+.wolf-crown-badge { width: 85px; height: 85px; background: #12121a; border: 2px solid var(--gold); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; animation: royalPulseGlow 3s infinite ease-in-out; }
+.wolf-crown-badge i { font-size: 2.3rem; color: var(--gold); }
+.gold-title-royal { font-family: 'Reem Kufi', sans-serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 5px; font-weight: 700; text-shadow: 0 0 15px rgba(223,183,108,0.2); }
+.gate-subtitle { color: var(--text-gray); font-size: 0.95rem; letter-spacing: 4px; margin-bottom: 35px; font-weight: bold; }
+
+.btn-royal-primary { width: 100%; background: linear-gradient(180deg, #6b0f0f 0%, #3a0606 100%); color: #fff; border: 1px solid #9c1c1c; padding: 15px; font-size: 1.15rem; font-weight: bold; border-radius: 4px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s; text-shadow: 0 2px 4px #000; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+.btn-royal-primary:hover { border-color: var(--gold); box-shadow: 0 0 20px var(--red-glow); transform: translateY(-2px); }
+.btn-royal-secondary { width: 100%; background: transparent; color: var(--text-white); border: 1px solid rgba(255,255,255,0.12); padding: 14px; font-size: 1.05rem; border-radius: 4px; cursor: pointer; transition: all 0.3s; }
+.btn-royal-secondary:hover { background: rgba(255,255,255,0.03); border-color: var(--gold); }
+
+.input-group { margin-bottom: 15px; }
+.input-group input { width: 100%; padding: 14px; background: rgba(0,0,0,0.6); border: 1px solid var(--border-gold); border-radius: 4px; color: #fff; font-size: 1rem; text-align: center; }
+.input-group input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 15px rgba(223,183,108,0.25); }
+.btn-gold-submit { width: 100%; background: linear-gradient(135deg, var(--gold) 0%, #a88439 100%); color: #000; border: none; padding: 14px; font-size: 1.1rem; font-weight: bold; border-radius: 4px; cursor: pointer; box-shadow: 0 4px 15px rgba(223,183,108,0.2); }
+.btn-gold-submit:hover { transform: translateY(-2px); box-shadow: 0 5px 20px var(--gold); }
+.btn-back-link { background: transparent; border: none; color: var(--text-gray); margin-top: 15px; text-decoration: underline; cursor: pointer; font-size: 0.95rem; }
+
+/* الهيرو والمساحات تشهد علينا بالقصور الأوروبية القديمة الفخمة */
+#main-app-screen { padding-bottom: 110px; height: 100vh; overflow-y: auto; }
+.sub-view { padding: 30px 20px; max-width: 850px; margin: 0 auto; }
+.view-title-royal { font-family: 'Reem Kufi', sans-serif; color: var(--gold); margin-bottom: 30px; border-right: 4px solid var(--gold); padding-right: 15px; text-shadow: 0 0 10px rgba(223,183,108,0.2); }
+
+.hero-section-palace {
+    position: relative; height: 280px; border-radius: 4px; margin-bottom: 35px;
+    /* رابط خارجي عالي الجودة لقصر أوروبي قديم مهيب من القرون الوسطى */
+    background: url('https://images.unsplash.com/photo-1599946347371-68eb71b16afc?q=80&w=1200') center 35%/cover no-repeat;
+    display: flex; justify-content: center; align-items: center; text-align: center;
+    overflow: hidden; border: 1px solid var(--border-gold); box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+.hero-overlay-palace { position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.55)); }
+.hero-content-palace { position: relative; z-index: 2; padding: 20px; }
+.alliance-logo-royal { font-family: 'Cinzel Decorative', sans-serif; font-size: 4.8rem; color: var(--gold); text-shadow: 0 0 25px var(--red-glow); font-weight: 700; }
+.epic-quote-royal { font-size: 1.15rem; color: #f3f3f5; margin: 12px 0; max-width: 660px; line-height: 1.7; font-weight: bold; text-shadow: 0 2px 4px #000; }
+.crown-badge-royal { color: var(--gold); font-weight: bold; font-size: 1.05rem; text-shadow: 0 0 8px var(--gold); }
+
+/* شبكة كروت الخيارات المدعمة بصور الخلفيات الفريدة بدلاً من الأيقونات العادية */
+.cards-grid-royal { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+.luxury-image-card {
+    position: relative; height: 165px; border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--border-gold); box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    cursor: pointer; transition: all 0.35s ease;
+}
+.card-image-bg {
+    position: absolute; top:0; left:0; width:100%; height:100%;
+    transition: transform 0.5s ease; z-index: 1; filter: brightness(0.35) contrast(1.1);
+}
+/* روابط صور احترافية مدمجة بالخلفيات ذات دقة عالية */
+.bg-img-training { background: url('https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=600') center/cover no-repeat; }
+.bg-img-tournaments { background: url('https://images.unsplash.com/photo-1578269174936-2709b6aeb913?q=80&w=600') center/cover no-repeat; }
+.bg-img-about { background: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=600') center/cover no-repeat; }
+.bg-img-social { background: url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=600') center/cover no-repeat; }
+/* صور أقسام المسؤولين والإدارة */
+.bg-img-admin-codes { background: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600') center/cover no-repeat; }
+.bg-img-admin-kick { background: url('https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=600') center/cover no-repeat; }
+
+.card-content-overlay { position: relative; z-index: 2; padding: 22px; height: 100%; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%); }
+.card-content-overlay h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 8px; text-shadow: 0 2px 4px #000; font-family: 'Reem Kufi', sans-serif; }
+.card-content-overlay p { color: #d4d4d8; font-size: 0.92rem; line-height: 1.5; text-shadow: 0 1px 2px #000; }
+
+.luxury-image-card:hover { transform: translateY(-4px); border-color: var(--gold-light); box-shadow: 0 12px 30px rgba(223,183,108,0.2); }
+.luxury-image-card:hover .card-image-bg { transform: scale(1.06); filter: brightness(0.45); }
+
+/* الصناديق الفرعية المطورة والمبهمة */
+.coming-soon-box-royal { position: relative; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-gold); margin-top: 25px; min-height: 220px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 40px #000; }
+.box-bg-blur { position: absolute; top:0; left:0; width:100%; height:100%; filter: blur(6px) brightness(0.2); z-index: 1; }
+.box-content-real { position: relative; z-index: 2; text-align: center; padding: 40px; }
+.gold-pulse-text { font-family: 'Reem Kufi', sans-serif; font-size: 2.5rem; color: var(--gold); text-shadow: 0 0 15px var(--gold); animation: textPulse 2s infinite ease-in-out; margin-bottom: 10px; }
+.btn-back-royal-sub { background: rgba(0,0,0,0.6); border: 1px solid var(--border-gold); color: #fff; padding: 10px 20px; border-radius: 4px; font-weight: bold; margin-bottom: 25px; cursor: pointer; transition: 0.3s; }
+.btn-back-royal-sub:hover { background: var(--gold); color: #000; }
+
+/* ميثاق الحصن والدستور السري */
+.epic-about-container-royal { background: var(--card-bg-lux); padding: 45px 35px; border-radius: 4px; border: 2px solid var(--gold); box-shadow: 0 0 35px rgba(186,25,25,0.15), inset 0 0 30px #000; text-align: center; margin-top: 15px; }
+.gold-epic-title-royal { font-family: 'Reem Kufi', sans-serif; color: var(--gold); font-size: 2.3rem; }
+.epic-divider-gold { width: 150px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px auto; }
+.manifesto-text { font-size: 1.25rem; line-height: 1.8; color: #fff; margin-bottom: 25px; font-weight: bold; }
+.epic-blockquote { background: rgba(0,0,0,0.5); padding: 22px; border-right: 4px solid var(--royal-red); border-radius: 2px; color: #e4e4e7; text-align: right; margin-bottom: 30px; line-height: 1.7; font-size: 1.1rem; }
+.law-list-royal { text-align: right; display: flex; flex-direction: column; gap: 15px; }
+.law-item-royal { font-size: 1.05rem; padding: 14px; background: rgba(255,255,255,0.01); border-radius: 4px; border: 1px solid rgba(223,183,108,0.08); }
+.law-item-royal i { color: var(--gold); margin-left: 10px; }
+
+/* التحديات والبحث الفخم والأناقة */
+.challenge-tabs-row { display: flex; gap: 15px; margin-bottom: 25px; }
+.tab-btn-royal { flex: 1; padding: 14px; background: rgba(0,0,0,0.5); border: 1px solid var(--border-gold); color: var(--text-gray); font-weight: bold; border-radius: 4px; font-size: 1.05rem; cursor: pointer; transition: 0.3s; }
+.tab-btn-royal.active-tab { background: linear-gradient(135deg, var(--gold) 0%, #a88439 100%); color: #000; font-weight: bold; box-shadow: 0 0 15px rgba(223,183,108,0.3); }
+.search-box-royal { position: relative; margin-bottom: 25px; }
+.search-box-royal input { width: 100%; padding: 15px 45px 15px 20px; background: rgba(0,0,0,0.6); border: 1px solid var(--border-gold); border-radius: 4px; color: #fff; font-size: 1rem; }
+.search-icon { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1.1rem; }
+
+/* قائمة رتب المحاربين الفخمة والأنيقة وتأثيراتها */
+.roster-grid-royal { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+.member-card-royal { background: var(--card-bg-lux); padding: 22px; border-radius: 4px; text-align: center; border: 1px solid rgba(223,183,108,0.12); position: relative; transition: 0.3s; box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+.member-card-royal:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
+.status-dot-green { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #2ecc71; position: absolute; top: 15px; left: 15px; }
+.member-card-royal h4 { font-size: 1.2rem; color: #fff; margin-bottom: 6px; text-shadow: 0 1px 3px #000; }
+.member-card-royal p { font-size: 0.9rem; color: var(--text-gray); margin-bottom: 12px; }
+.btn-challenge-action-royal { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 8px 0; font-weight: bold; border-radius: 4px; width: 100%; cursor: pointer; transition: 0.3s; }
+.btn-challenge-action-royal:hover { background: var(--gold); color: #000; box-shadow: 0 0 10px var(--gold); }
+
+/* صندوق الرسائل المتبادلة المطور لضمان النقل الصحيح */
+.mailbox-grid-royal { display: flex; flex-direction: column; gap: 15px; }
+.mail-card-royal { background: var(--card-bg-lux); padding: 22px; border-radius: 4px; border: 1px solid var(--border-gold); border-left: 4px solid var(--gold); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+.system-card-alert-royal { border-left: 4px solid #c0392b; background: rgba(192, 57, 43, 0.05); }
+.mail-header-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.95rem; color: var(--text-gray); }
+.mail-comment-box { font-size: 1.05rem; line-height: 1.6; background: rgba(0,0,0,0.4); padding: 12px; border-radius: 4px; color: #e4e4e7; margin-bottom: 14px; }
+.mail-action-buttons-row { display: flex; gap: 10px; }
+.btn-mail-accept { background: #27ae60; color:#000; border:none; padding: 8px 20px; font-weight:bold; border-radius:4px; cursor:pointer; }
+.btn-mail-reject { background: #c0392b; color:#fff; border:none; padding: 8px 20px; font-weight:bold; border-radius:4px; cursor:pointer; }
+
+/* لوحة تحكم المسؤولين المحدثة والمقسمة بصور تخصصية فاخرة */
+.admin-luxury-wrapper { display: flex; flex-direction: column; gap: 30px; }
+.admin-card-section { position: relative; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-gold); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+.admin-section-header-bg { height: 110px; position: relative; display: flex; align-items: center; padding: 0 25px; }
+.admin-section-header-bg h3 { position: relative; z-index: 2; color: var(--gold); font-size: 1.4rem; text-shadow: 0 2px 5px #000; font-family: 'Reem Kufi', sans-serif; }
+.admin-section-body { background: var(--card-bg-lux); padding: 25px; position: relative; z-index: 2; }
+
+.admin-controls-row { display: flex; gap: 15px; margin-bottom: 20px; }
+.admin-controls-row select { background: #000; border: 1px solid var(--border-gold); color: #fff; padding: 12px; border-radius: 4px; flex-grow: 1; font-size: 1rem; }
+.code-output-box { background: rgba(0,0,0,0.6); padding: 14px; border-radius: 4px; border: 1px dashed var(--gold); margin-top: 15px; text-align: center; font-size: 1.1rem; }
+
+/* جداول الطرد وتجريد الرتب الأنيقة */
+.table-container-royal { width: 100%; overflow-x: auto; margin-top: 10px; }
+.royal-table { width: 100%; border-collapse: collapse; text-align: right; }
+.royal-table th { color: var(--gold); padding: 14px; border-bottom: 2px solid var(--border-gold); font-size: 1.05rem; }
+.royal-table td { padding: 14px; border-bottom: 1px solid rgba(223,183,108,0.08); font-size: 1rem; }
+.btn-kick-royal { background: #c0392b; color: #fff; border: none; padding: 6px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.btn-kick-royal:hover { background: #e74c3c; }
+.btn-demote-royal { background: #d35400; color: #fff; border: none; padding: 6px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-right: 5px; }
+
+.member-profile-card-royal { background: var(--card-bg-lux); padding: 40px 25px; border-radius: 4px; border: 1px solid var(--border-gold); text-align: center; }
+.profile-avatar-icon { font-size: 4rem; color: var(--gold); text-shadow: 0 0 15px var(--red-glow); margin-bottom: 15px; }
+.profile-role-badge-royal { display: inline-block; background: rgba(223,183,108,0.1); color: var(--gold); padding: 6px 22px; border-radius: 20px; border: 1px solid var(--border-gold); font-weight: bold; }
+
+/* شريط التصفح السفلي الفخم كأيقونات أسفل القلعة */
+.bottom-nav-royal { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 530px; height: 72px; background: rgba(10, 10, 14, 0.92); backdrop-filter: blur(25px); border-radius: 4px; border: 1px solid var(--border-gold); display: flex; justify-content: space-around; align-items: center; z-index: 999; box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 0 15px rgba(223,183,108,0.08); }
+.nav-item-royal { display: flex; flex-direction: column; align-items: center; color: var(--text-gray); font-size: 0.8rem; position: relative; cursor: pointer; }
+.nav-icon-royal { font-size: 1.5rem; margin-bottom: 3px; transition: all 0.2s; }
+.nav-item-royal:hover .nav-icon-royal { transform: translateY(-4px); color: var(--gold); }
+.active-nav { color: var(--gold); font-weight: bold; }
+.active-nav .nav-icon-royal { text-shadow: 0 0 15px var(--red-glow); transform: scale(1.15) translateY(-2px); color: var(--gold); }
+.badge-red { position: absolute; top: -1px; right: -2px; width: 8px; height: 8px; background: #c0392b; border-radius: 50%; box-shadow: 0 0 8px #c0392b; }
+
+/* نافذة بوابة التواصل المنبثقة الشاملة الفاخرة */
+.global-social-modal-overlay { position: fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.88); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 200000; opacity: 0; pointer-events: none; transition: all 0.4s ease; }
+.global-social-modal-overlay.active { opacity: 1; pointer-events: auto; }
+.global-social-card { background: linear-gradient(145deg, #121217, #07070a); border: 2px solid var(--gold); border-radius: 8px; width: 92%; max-width: 420px; padding: 35px 25px; box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 30px rgba(186,25,25,0.2); transform: scale(0.85); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; }
+.global-social-modal-overlay.active .global-social-card { transform: scale(1); }
+.global-social-card h2 { font-family: 'Reem Kufi', sans-serif; color: var(--gold); font-size: 1.9rem; margin-bottom: 6px; }
+.modal-social-subtitle { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 25px; }
+
+.social-links-vertical-grid { display: flex; flex-direction: column; gap: 14px; }
+.social-block-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 1.05rem; transition: all 0.25s ease; }
+
+.btn-discord-royal { background: #5865F2; color: #fff; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3); }
+.btn-discord-royal:hover { background: #4752c4; transform: translateY(-2px); }
+.btn-social-locked { background: #16161f; color: #52525b; border: 1px dashed #27272a; cursor: not-allowed; }
+.lock-tag { font-size: 0.78rem; background: #2d1313; color: #ef4444; padding: 2px 10px; border-radius: 20px; border: 1px solid #451a1a; }
+.btn-close-social-modal { margin-top: 25px; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: var(--text-gray); padding: 8px 30px; border-radius: 4px; cursor: pointer; transition: 0.3s; font-size: 0.95rem; }
+.btn-close-social-modal:hover { border-color: var(--gold); color: var(--gold); }
+
+/* مودال التحديات الداخلي */
+.modal-overlay-royal { position: fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 10000; }
+.modal-card-royal { background: #0e0e14; border: 1px solid var(--gold); padding: 30px; border-radius: 4px; width: 90%; max-width: 400px; text-align: center; }
+.modal-card-royal h3 { color: var(--gold); margin-bottom: 10px; font-family: 'Reem Kufi', sans-serif; }
+.gold-glow-span { color: var(--gold-light); font-weight: bold; }
+.modal-card-royal textarea { width: 100%; height: 90px; background: #000; border: 1px solid var(--border-gold); border-radius: 4px; color: #fff; padding: 10px; margin: 15px 0; resize: none; text-align: right; }
+.modal-actions-royal { display: flex; gap: 10px; }
+.btn-royal-confirm { flex: 1; background: var(--gold); color: #000; border: none; padding: 10px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+.btn-royal-cancel { background: transparent; border: 1px solid #444; color: #aaa; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+
+.hidden { display: none !important; }
+.fade-in { animation: filterFadeIn 0.4s ease forwards; }
+@keyframes filterFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

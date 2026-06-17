@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>7RB SUDAN</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة 7RB | العرش العسكري</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Cinzel+Decorative:wght@700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="royal-gold-frame"></div>
+
+    <div id="custom-alert" class="custom-alert hidden">
+        <div class="alert-border"></div>
+        <p id="alert-message"></p>
+    </div>
+
+    <div id="preloader">
+        <div class="loader-content">
+            <h1 class="glow-text-royal">7RB</h1>
+            <p class="loading-sub">يتم الآن فتح بوابات الحصن واستدعاء الحراس...</p>
+            <div class="gold-loading-line"></div>
+        </div>
+    </div>
+
+    <div id="main-container" class="hidden">
+        
+        <section id="gate-screen" class="screen active">
+            <div class="gate-card">
+                <div class="wolf-crown-badge">
+                    <i class="fa-solid fa-chess-knight"></i>
+                </div>
+                <h2 class="gold-title-royal">مملكة 7RB</h2>
+                <p class="gate-subtitle">WAR CLAN SUDAN</p>
+                
+                <div class="gate-buttons" id="gate-options">
+                    <button id="btn-family" class="btn-royal-primary">أنا فرد من العائلة 🛡️</button>
+                    <button id="btn-join" class="btn-royal-secondary">طلب انضمام للمملكة</button>
+                </div>
+
+                <div id="family-form" class="fade-in hidden">
+                    <h3 class="form-title">🛡️ إثبات الهوية العسكرية</h3>
+                    <div class="input-group">
+                        <input type="text" id="member-name" placeholder="الاسم الشخصي في الكلان" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="member-id" placeholder="الآي دي في اللعبة (Game ID)" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="member-code" placeholder="الكود السري الممنوح لك" required>
+                    </div>
+                    <button id="btn-submit-login" class="btn-gold-submit">دخول الحصن ⚔></button>
+                    <button id="btn-back-gate" class="btn-back-link">رجوع للبوابة</button>
+                </div>
+
+                <div id="join-links" class="fade-in hidden">
+                    <h3 class="form-title">تقدم بطلب انضمامك</h3>
+                    <p class="join-desc">تواصل مباشرة مع العرش لإثبات جدارتك القتالية:</p>
+                    <div class="social-grid-gate">
+                        <button class="social-item-btn open-social-trigger">بوابة التواصل الرسمية 🌐</button>
+                    </div>
+                    <button id="btn-back-gate2" class="btn-back-link">رجوع للبوابة</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="main-app-screen" class="screen hidden">
+            
+            <div id="view-home" class="sub-view active-view">
+                <div class="hero-section-palace">
+                    <div class="hero-overlay-palace"></div>
+                    <div class="hero-content-palace">
+                        <h1 class="alliance-logo-royal">7RB</h1>
+                        <p class="epic-quote-royal">"المساحات والوديان تشهد على هيبتنا... نحن لا نصنع كلاناً عابراً بل نؤسس إمبراطورية تحكمها المبادئ والسيادة المطلقة."</p>
+                        <div class="crown-badge-royal"><i class="fa-solid fa-crown"></i> العرش العسكري تحت قيادة 7R nagi <i class="fa-solid fa-crown"></i></div>
+                    </div>
+                </div>
+
+                <div class="cards-grid-royal">
+                    <div class="luxury-image-card clickable-card card-training" data-target-sub="sub-view-training">
+                        <div class="card-image-bg bg-img-training"></div>
+                        <div class="card-content-overlay">
+                            <h3><i class="fa-solid fa-shield-halved"></i> ساحات التدريب</h3>
+                            <p>استراتيجيات الحرب التكتيكية وجدول الجولات القتالية للمجموعات...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="luxury-image-card clickable-card card-tournaments" data-target-sub="sub-view-tournaments">
+                        <div class="card-image-bg bg-img-tournaments"></div>
+                        <div class="card-content-overlay">
+                            <h3><i class="fa-solid fa-trophy"></i> البطولات والفعاليات</h3>
+                            <p>رصد منصات المجد، المنافسات المحلية والجوائز العظمى القادمة...</p>
+                        </div>
+                    </div>
+
+                    <div class="luxury-image-card clickable-card card-about" data-target-sub="sub-view-about">
+                        <div class="card-image-bg bg-img-about"></div>
+                        <div class="card-content-overlay">
+                            <h3><i class="fa-solid fa-scroll"></i> ميثاق المملكة</h3>
+                            <p>الدستور السري الصارم الحاكم لرجال عائلة 7RB وقوانين العرش الباسل...</p>
+                        </div>
+                    </div>
+
+                    <div class="luxury-image-card card-social open-social-trigger">
+                        <div class="card-image-bg bg-img-social"></div>
+                        <div class="card-content-overlay">
+                            <h3 style="color: var(--gold-light);"><i class="fa-solid fa-comments"></i> طرق التواصل</h3>
+                            <p>افتح بوابات التواصل المباشر مع الحلفاء، ديسكورد، واتساب، ومنصاتنا السحرية...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-view-training" class="sub-view hidden">
+                <button class="btn-back-royal-sub"><i class="fa-solid fa-reply"></i> العودة للحصن</button>
+                <div class="coming-soon-box-royal">
+                    <div class="box-bg-blur bg-img-training"></div>
+                    <div class="box-content-real">
+                        <h2 class="gold-pulse-text">تجهيز الفرسان...</h2>
+                        <p>يتم الآن رسم الخطط الميدانية وتوزيع السكوادات بواسطة القادة الساميين.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-view-tournaments" class="sub-view hidden">
+                <button class="btn-back-royal-sub"><i class="fa-solid fa-reply"></i> العودة للحصن</button>
+                <div class="coming-soon-box-royal">
+                    <div class="box-bg-blur bg-img-tournaments"></div>
+                    <div class="box-content-real">
+                        <h2 class="gold-pulse-text">منصات التتويج...</h2>
+                        <p>إعداد العقود والجوائز، وتوثيق السجلات التاريخية للمعارك الكبرى القادمة لـ 7RB.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-view-about" class="sub-view hidden">
+                <button class="btn-back-royal-sub"><i class="fa-solid fa-reply"></i> العودة للحصن</button>
+                <div class="epic-about-container-royal fade-in">
+                    <h2 class="gold-epic-title-royal">📜 الدستور السري لمملكة 7RB</h2>
+                    <div class="epic-divider-gold"></div>
+                    <div class="epic-text-block-royal">
+                        <p class="manifesto-text">"نحن لا نصنع كلاناً عابراً في اللعبة، نحن نؤسس إمبراطورية تحكمها المبادئ، ويسير رجاؤها تحت راية السيادة المطلقة للقائد الأعلى <b>7R nagi</b>."</p>
+                        <blockquote class="epic-blockquote">
+                            "المساحات والوديان تشهد على وقع أقدامنا، وطلقاتنا لا تخطئ من تجرأ على ترويع حدودنا. في مملكة 7RB، نعيش كجسد واحد، نقاتل بشرف، وندعم الصغير قبل الكبير."
+                        </blockquote>
+                        <div class="law-list-royal">
+                            <div class="law-item-royal"><i class="fa-solid fa-gavel"></i> <b>البند الأول:</b> الولاء المطلق للعرش والقيادة العليا، وأي تراجع يعتبر خيانة عظيمة للحلف.</div>
+                            <div class="law-item-royal"><i class="fa-solid fa-crosshairs"></i> <b>البند الثاني:</b> كرامة العضو من كرامة الكلان، لا نترك أخاً خلفنا وحيداً في ساحات القتال.</div>
+                            <div class="law-item-royal"><i class="fa-solid fa-shield"></i> <b>البند الثالث:</b> الاحترام المتبادل والتدريب المستمر هما وقود البقاء والتطور هنا.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-challenges" class="sub-view hidden">
+                <h2 class="view-title-royal">رادار المعارك والتحديات ⚔️</h2>
+                
+                <div class="challenge-tabs-row">
+                    <button id="tab-internal" class="tab-btn-royal active-tab">تحدي فرد من العائلة <i class="fa-solid fa-wolf"></i></button>
+                    <button id="tab-external" class="tab-btn-royal">تحدي كلان خارجي <i class="fa-solid fa-flag"></i></button>
+                </div>
+
+                <div id="box-internal-challenges" class="tab-content-royal">
+                    <div class="search-box-royal">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-member" placeholder="ابحث عن اسم المقاتل داخل الحصن...">
+                    </div>
+                    <div id="roster-list" class="roster-grid-royal"></div>
+
+                    <div id="challenge-modal" class="modal-overlay-royal hidden">
+                        <div class="modal-card-royal">
+                            <h3>أرسل وعيدك للخصم 🗡️</h3>
+                            <p>المحارب المستهدف: <span id="target-name-display" class="gold-glow-span"></span></p>
+                            <textarea id="challenge-comment" placeholder="اكتب شروط المبارزة (مثال: مستودع M4، الخاسر يشحن الرويال باس)"></textarea>
+                            <div class="modal-actions-royal">
+                                <button id="btn-send-challenge" class="btn-royal-confirm">إرسال البريد الحربي</button>
+                                <button id="btn-close-modal" class="btn-royal-cancel">إلغاء</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="box-external-challenges" class="tab-content-royal hidden">
+                    <div class="external-clans-list">
+                        <div class="clan-card-royal">
+                            <div class="clan-info-block"><h4>VIPER CLAN</h4><span class="difficulty-tag nightmare">NIGHTMARE</span></div>
+                            <div class="clan-actions-block" id="clan-action-container-1"></div>
+                        </div>
+                        <div class="clan-card-royal">
+                            <div class="clan-info-block"><h4>KSA ELITE</h4><span class="difficulty-tag hard">HARD</span></div>
+                            <div class="clan-actions-block" id="clan-action-container-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-squads" class="sub-view hidden">
+                <h2 class="view-title-royal">تشكيلات النخبة والصدارة 🎖️</h2>
+                <div class="royal-glass-card">
+                    <h3>👥 مجموعات السكوادات الرسمية</h3>
+                    <p>يتم الآن مراجعة معدلات القتل (K/D) ونسب الانتصار لإعادة تصنيف اللاعبين على سكواد الصدارة والمجموعات التكتيكية للمملكة.</p>
+                </div>
+            </div>
+
+            <div id="view-mailbox" class="sub-view hidden">
+                <h2 class="view-title-royal">صندوق البريد الحربي والسجلات 📩</h2>
+                <div id="mailbox-list" class="mailbox-grid-royal"></div>
+            </div>
+
+            <div id="view-admin" class="sub-view hidden">
+                <div id="admin-restricted-content"></div>
+            </div>
+
+            <nav class="bottom-nav-royal">
+                <div class="nav-item-royal active-nav" data-target="view-home">
+                    <span class="nav-icon-royal">🏰</span><span class="nav-text-royal">الحصن</span>
+                </div>
+                <div class="nav-item-royal" data-target="view-challenges">
+                    <span class="nav-icon-royal">⚔️</span><span class="nav-text-royal">الحروب</span>
+                </div>
+                <div class="nav-item-royal" data-target="view-squads">
+                    <span class="nav-icon-royal">🪖</span><span class="nav-text-royal">الكتائب</span>
+                </div>
+                <div class="nav-item-royal" data-target="view-mailbox" id="nav-mailbox-btn">
+                    <span class="nav-icon-royal">📩<span id="mail-badge" class="badge-red hidden"></span></span>
+                    <span class="nav-text-royal">البريد</span>
+                </div>
+                <div class="nav-item-royal" id="nav-admin-btn" data-target="view-admin">
+                    <span class="nav-icon-royal">👑</span><span class="nav-text-royal">الإدارة</span>
+                </div>
+            </nav>
+
+        </section>
+
+    </div>
+
+    <div class="global-social-modal-overlay" id="globalSocialModal">
+        <div class="global-social-card animate-popup">
+            <h2>بوابة التواصل الملكية</h2>
+            <p class="modal-social-subtitle">تواصل عبر المنصات الرسمية المعتمدة لعائلة 7RB</p>
+            
+            <div class="social-links-vertical-grid">
+                <a href="https://discord.gg/7rb" target="_blank" class="social-block-link btn-discord-royal">
+                    <span><i class="fa-brands fa-discord"></i> خادم الديسكورد الرسمي</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square icon-redirect"></i>
+                </a>
+
+                <div class="social-block-link btn-social-locked">
+                    <span><i class="fa-brands fa-whatsapp"></i> ديوان المجموعات (واتساب)</span>
+                    <span class="lock-tag">قريباً</span>
+                </div>
+
+                <div class="social-block-link btn-social-locked">
+                    <span><i class="fa-brands fa-tiktok"></i> منصة الإعلام (تيك توك)</span>
+                    <span class="lock-tag">قريباً</span>
+                </div>
+
+                <div class="social-block-link btn-social-locked">
+                    <span><i class="fa-brands fa-instagram"></i> الحساب الرسمي (انستغرام)</span>
+                    <span class="lock-tag">قريباً</span>
+                </div>
+            </div>
+
+            <button class="btn-close-social-modal" id="closeSocialModalBtn">إغلاق البوابة</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
